@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cafés Indien · Chemin de fer et textes du catalogue</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #29231d;
+      --muted: #60564c;
+      --paper: #fcfaf6;
+      --panel: #fff;
+      --line: #9c8b7b;
+      --rule: #e4dcd3;
+      --accent: #6c381e;
+      --tint: #f4ede3;
+      --focus: #784321;
+    }
+
+    body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    h1 { margin: 0; font-size: 2rem; line-height: 1.15; }
+    h2 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+    a { color: var(--accent); text-underline-offset: .16em; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .masthead > p { margin: .55rem 0 1.5rem; color: var(--muted); }
+
+    .flatplan {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      margin: .75rem 0 2rem;
+    }
+
+    .flatplan-spread {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .flatplan-page {
+      position: relative;
+      display: grid;
+      align-content: center;
+      gap: .35rem;
+      min-height: 132px;
+      aspect-ratio: 3 / 4;
+      box-sizing: border-box;
+      padding: .6rem .45rem 1.45rem;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: inherit;
+      text-align: center;
+      text-decoration: none;
+      font-size: .86rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      scroll-margin: 1rem;
+    }
+
+    .flatplan-page + .flatplan-page { border-left: 0; }
+    .flatplan-cover { background: #e8d8c6; }
+    .flatplan-product { background: #f8f1e8; }
+    .flatplan-page:hover { background: #eee3d7; }
+    .flatplan-page:focus-visible { outline-offset: -3px; }
+    .flatplan-title { font-weight: 650; }
+    .flatplan-count { font-size: .75rem; color: var(--muted); }
+
+    .folio {
+      color: var(--muted);
+      font-size: .8rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .flatplan-page .folio { position: absolute; bottom: .4rem; left: .55rem; }
+    .flatplan-page:nth-child(2) .folio { left: auto; right: .55rem; }
+
+    main { display: grid; gap: 1.25rem; }
+    main section {
+      padding: clamp(1rem, 3vw, 1.5rem);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      scroll-margin-top: 1rem;
+    }
+
+    main section:target { border-color: var(--accent); }
+    .page-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: .85rem;
+    }
+
+    .page-visuals {
+      margin-bottom: .9rem;
+      padding: .7rem .85rem;
+      background: var(--tint);
+      font-size: .9rem;
+    }
+
+    .page-visuals h3 { margin: 0; font-size: inherit; }
+    .page-visuals p { margin: .2rem 0 0; }
+    .visual-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .2rem 1rem;
+      margin: .35rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .85rem;
+    }
+
+    .copy-list { margin: 0; padding: 0; list-style: none; }
+    .block { padding: .55rem 0; border-top: 1px solid var(--rule); }
+    .label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .15rem .65rem;
+      font-size: .8rem;
+    }
+
+    .badge { font-weight: 650; }
+    .note { color: var(--muted); }
+    .feedback { margin-inline-start: auto; color: #29553b; font-weight: 650; }
+    .copy-block {
+      display: block;
+      width: 100%;
+      padding: .18rem 0;
+      border: 0;
+      border-radius: .2rem;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: copy;
+    }
+
+    .copy-block:hover { background: var(--tint); }
+    .text { white-space: pre-line; user-select: text; }
+    .return-link { display: inline-block; margin-top: .5rem; font-size: .82rem; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 650px) {
+      .flatplan { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+    }
+
+    @media (max-width: 420px) {
+      .flatplan { grid-template-columns: minmax(0, 1fr); }
+      .flatplan-page { aspect-ratio: auto; min-height: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <h1>Cafés Indien</h1>
+    <p>Cliquez sur un texte pour le copier, puis collez-le dans InDesign.</p>
+    <h2 id="chemin-de-fer">Chemin de fer du catalogue</h2>
+    <nav class="flatplan" aria-labelledby="chemin-de-fer">
+    <div class="flatplan-spread">
+      <span aria-hidden="true"></span>
+      <a class="flatplan-page flatplan-cover" href="#page-01"><span class="flatplan-title">Couverture</span><span class="flatplan-count">1 visuel</span><span class="folio"><span class="sr-only">Page </span>1</span></a>
+    </div>
+    <div class="flatplan-spread">
+      <a class="flatplan-page" href="#page-02"><span class="flatplan-title">Deuxième de couverture</span><span class="flatplan-count">1 visuel</span><span class="folio"><span class="sr-only">Page </span>2</span></a>
+      <a class="flatplan-page" href="#page-03"><span class="flatplan-title">Sommaire</span><span class="folio"><span class="sr-only">Page </span>3</span></a>
+    </div>
+    <div class="flatplan-spread">
+      <a class="flatplan-page" href="#page-04"><span class="flatplan-title">La maison depuis 1925</span><span class="flatplan-count">2 visuels</span><span class="folio"><span class="sr-only">Page </span>4</span></a>
+      <a class="flatplan-page" href="#page-05"><span class="flatplan-title">Un café filtre au goûter</span><span class="flatplan-count">1 visuel</span><span class="folio"><span class="sr-only">Page </span>5</span></a>
+    </div>
+    <div class="flatplan-spread">
+      <a class="flatplan-page flatplan-product" href="#page-06"><span class="flatplan-title">Mélange Corsé</span><span class="flatplan-count">1 visuel</span><span class="folio"><span class="sr-only">Page </span>6</span></a>
+      <a class="flatplan-page flatplan-product" href="#page-07"><span class="flatplan-title">Brésil Carlos Grossi</span><span class="flatplan-count">1 visuel</span><span class="folio"><span class="sr-only">Page </span>7</span></a>
+    </div>
+    <div class="flatplan-spread">
+      <a class="flatplan-page flatplan-product" href="#page-08"><span class="flatplan-title">Éthiopie Moka Yirgacheffe</span><span class="flatplan-count">1 visuel</span><span class="folio"><span class="sr-only">Page </span>8</span></a>
+      <a class="flatplan-page flatplan-product" href="#page-09"><span class="flatplan-title">Salvador Pineapple</span><span class="flatplan-count">1 visuel</span><span class="folio"><span class="sr-only">Page </span>9</span></a>
+    </div>
+    <div class="flatplan-spread">
+      <a class="flatplan-page flatplan-product" href="#page-10"><span class="flatplan-title">Pérou Manzanilla décaféiné</span><span class="flatplan-count">1 visuel</span><span class="folio"><span class="sr-only">Page </span>10</span></a>
+      <a class="flatplan-page" href="#page-11"><span class="flatplan-title">Les capsules</span><span class="flatplan-count">1 visuel</span><span class="folio"><span class="sr-only">Page </span>11</span></a>
+    </div>
+    <div class="flatplan-spread">
+      <a class="flatplan-page" href="#page-12"><span class="flatplan-title">Quelle mouture pour votre cafetière ?</span><span class="flatplan-count">4 visuels</span><span class="folio"><span class="sr-only">Page </span>12</span></a>
+      <a class="flatplan-page" href="#page-13"><span class="flatplan-title">Deux façons de préparer le café</span><span class="flatplan-count">2 visuels</span><span class="folio"><span class="sr-only">Page </span>13</span></a>
+    </div>
+    <div class="flatplan-spread">
+      <a class="flatplan-page" href="#page-14"><span class="flatplan-title">La boutique du Vieux-Nice</span><span class="flatplan-count">1 visuel</span><span class="folio"><span class="sr-only">Page </span>14</span></a>
+      <a class="flatplan-page" href="#page-15"><span class="flatplan-title">Venir ou commander</span><span class="folio"><span class="sr-only">Page </span>15</span></a>
+    </div>
+    <div class="flatplan-spread">
+      <a class="flatplan-page flatplan-cover" href="#page-16"><span class="flatplan-title">Quatrième de couverture</span><span class="flatplan-count">Logo</span><span class="folio"><span class="sr-only">Page </span>16</span></a>
+      <span aria-hidden="true"></span>
+    </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="page-01" aria-labelledby="title-01">
+      <header class="page-header">
+        <h2 id="title-01">Couverture</h2>
+        <span class="folio">p. 1</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>1 visuel</h3>
+        <p>Une image principale de café en grains ou d’un sachet de la maison. Choisissez un cadrage qui laisse une place au titre et au logo.</p>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-01-01">
+            <span class="badge">Nom de l’enseigne</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-01-01"><span class="text">Cafés Indien</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-01-02">
+            <span class="badge">Titre de couverture</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-01-02"><span class="text">Assemblages maison et cafés d’origine</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-02" aria-labelledby="title-02">
+      <header class="page-header">
+        <h2 id="title-02">Deuxième de couverture</h2>
+        <span class="folio">p. 2</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>1 visuel</h3>
+        <p>Une photo ou une illustration en grand format d’un détail de torréfaction. Un détail de machine, une poignée de grains ou un geste de travail donne l’échelle de l’atelier.</p>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-02-01">
+            <span class="badge">Citation</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-02-01"><span class="text">« C’est toi, divin café, dont l’aimable liqueur,
+Sans altérer la tête, épanouit le cœur. »</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-02-02">
+            <span class="badge">Attribution</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-02-02"><span class="text">Jacques Delille, Les Trois Règnes de la nature, chant VI</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-03" aria-labelledby="title-03">
+      <header class="page-header">
+        <h2 id="title-03">Sommaire</h2>
+        <span class="folio">p. 3</span>
+      </header>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-03-01">
+            <span class="badge">Titre de page</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-03-01"><span class="text">Sommaire</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-03-02">
+            <span class="badge">Entrée de sommaire</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-03-02"><span class="text">04 · La maison depuis 1925</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-03-03">
+            <span class="badge">Entrée de sommaire</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-03-03"><span class="text">06 · Deux cafés pour l’espresso</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-03-04">
+            <span class="badge">Entrée de sommaire</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-03-04"><span class="text">08 · Deux cafés aux notes fruitées</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-03-05">
+            <span class="badge">Entrée de sommaire</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-03-05"><span class="text">10 · Le Pérou Manzanilla décaféiné</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-03-06">
+            <span class="badge">Entrée de sommaire</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-03-06"><span class="text">11 · Trois cafés en capsules</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-03-07">
+            <span class="badge">Entrée de sommaire</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-03-07"><span class="text">12 · Quelle mouture pour votre cafetière ?</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-03-08">
+            <span class="badge">Entrée de sommaire</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-03-08"><span class="text">14 · La boutique du Vieux-Nice</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-04" aria-labelledby="title-04">
+      <header class="page-header">
+        <h2 id="title-04">La maison depuis 1925</h2>
+        <span class="folio">p. 4</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>2 visuels</h3>
+        <p>Deux archives de la page « Notre histoire ». L’ancienne façade et le portrait du grand-père de Jean-François Torre.</p>
+        <ul class="visual-links">
+          <li><a href="https://cafes-indien.com/notre-histoire/" target="_blank" rel="noopener">Page « Notre histoire » · archives</a></li>
+        </ul>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-04-01">
+            <span class="badge">Titre de page</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-04-01"><span class="text">La maison depuis 1925</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-04-02">
+            <span class="badge">Chapô</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-04-02"><span class="text">L’atelier est né rue Sainte-Réparate en 1925. La boutique rue Pairolière a ouvert plus tard, à quelques rues de là.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-04-03">
+            <span class="badge">Texte courant</span>
+            <span class="note">Paragraphe 1</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-04-03"><span class="text">Pour essayer un nouveau café, Jean-François Torre commençait par en torréfier un échantillon. Il avait pour cela une petite machine que lui avait laissée son grand-père. C’est aussi son grand-père qui, en 1975, avait repris la brûlerie de la rue Sainte-Réparate. Elle s’appelait encore Cafés L’Indien.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-04-04">
+            <span class="badge">Texte courant</span>
+            <span class="note">Paragraphe 2</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-04-04"><span class="text">C’est son grand-père qui a ouvert la deuxième boutique, rue Pairolière. Les parents de Jean-François ont ensuite introduit les cafés bio dans la sélection. Jean-François avait déjà ses repères dans la boutique quand il a pris la relève en 2010. Il connaissait les clients de ses parents et les cafés qu’ils venaient chercher.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-04-05">
+            <span class="badge">Légende</span>
+            <span class="note">Façade</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-04-05"><span class="text">Une ancienne devanture de la maison dans le Vieux-Nice.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-04-06">
+            <span class="badge">Légende</span>
+            <span class="note">Portrait</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-04-06"><span class="text">Le grand-père de Jean-François Torre.</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-05" aria-labelledby="title-05">
+      <header class="page-header">
+        <h2 id="title-05">Un café filtre au goûter</h2>
+        <span class="folio">p. 5</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>1 visuel</h3>
+        <p>La photo de Jean-François Torre au championnat de France de torréfaction, issue de la page « Notre histoire ».</p>
+        <ul class="visual-links">
+          <li><a href="https://cafes-indien.com/notre-histoire/" target="_blank" rel="noopener">Page « Notre histoire » · photo du championnat</a></li>
+        </ul>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-05-01">
+            <span class="badge">Titre de page</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-05-01"><span class="text">Un café filtre au goûter</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-05-02">
+            <span class="badge">Texte courant</span>
+            <span class="note">Paragraphe 1</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-05-02"><span class="text">À Nice, les habitués de la maison aimaient leur espresso avec du corps, dans le goût du café à l’italienne. Jean-François savait aussi ce qu’ils avaient l’habitude de payer. Quand il a commencé à acheter des cafés de spécialité, il a tenu à garder les assemblages qu’ils connaissaient,.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-05-03">
+            <span class="badge">Texte courant</span>
+            <span class="note">Paragraphe 2</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-05-03"><span class="text">Les premiers cafés plus vifs ont surpris des clients peu habitués à l’acidité dans la tasse. Jean-François en proposait aussi en filtre, une préparation qui se prête aux profils plus légers. Au fil du temps, des habitués de l’espresso se sont même mis à commander un V60 au goûter. C’est un café préparé à la main, en versant l’eau sur la mouture dans un filtre conique.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-05-04">
+            <span class="badge">Légende</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-05-04"><span class="text">Jean-François Torre lors d’un championnat de France de torréfaction.</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-06" aria-labelledby="title-06">
+      <header class="page-header">
+        <h2 id="title-06">Mélange Corsé</h2>
+        <span class="folio">p. 6</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>1 visuel</h3>
+        <p>Une image du sachet « Mélange Corsé ». Sur la photo de la fiche produit, le sachet est tenu de face et l’inscription « Arabica 50 % » est lisible.</p>
+        <ul class="visual-links">
+          <li><a href="https://cafes-indien.com/produit/melange-corse/" target="_blank" rel="noopener">Fiche produit · galerie photo</a></li>
+        </ul>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-06-01">
+            <span class="badge">Nom du café</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-06-01"><span class="text">Mélange Corsé</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-06-02">
+            <span class="badge">Origine / composition</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-06-02"><span class="text">50 % arabica du Brésil · 50 % robusta d’Inde</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-06-03">
+            <span class="badge">Description du café</span>
+            <span class="note">Paragraphe 1</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-06-03"><span class="text">Si vous aimez l’espresso court, avec du corps et un goût de chocolat bien présent, commencez par le Mélange Corsé. Deux cafés entrent à parts égales dans cet assemblage. Le robusta Cherry AB, venu d’Inde, apporte la puissance que l’on cherche dans cette tasse. L’arabica de Mogiana, au Brésil, arrondit l’ensemble.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-06-04">
+            <span class="badge">Description du café</span>
+            <span class="note">Paragraphe 2</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-06-04"><span class="text">Nous le conseillons aussi à ceux qui préparent leur café à la moka. Vous pouvez prendre le même café pour les deux appareils et adapter la mouture à celui que vous utilisez. En boutique comme en ligne, vous pouvez prendre le café en grains ou le faire moudre à la demande.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-06-05">
+            <span class="badge">Intertitre</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-06-05"><span class="text">Notes en tasse</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-06-06">
+            <span class="badge">Profil aromatique</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-06-06"><span class="text">Chocolat</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-06-07">
+            <span class="badge">Conditionnement</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-06-07"><span class="text">250 g en grains</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-06-08">
+            <span class="badge">Prix</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-06-08"><span class="text">5,75 €</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-07" aria-labelledby="title-07">
+      <header class="page-header">
+        <h2 id="title-07">Brésil Carlos Grossi</h2>
+        <span class="folio">p. 7</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>1 visuel</h3>
+        <p>Un sachet identifié « Brésil Carlos Grossi ». Prenez la fiche comme référence et vérifiez le nom sur la photo. Une photographie du sachet ou une illustration d’après le produit peut compléter la galerie si elle contient surtout des images de la production.</p>
+        <ul class="visual-links">
+          <li><a href="https://cafes-indien.com/produit/bresil/" target="_blank" rel="noopener">Galerie du produit</a></li>
+        </ul>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-07-01">
+            <span class="badge">Nom du café</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-07-01"><span class="text">Brésil Carlos Grossi</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-07-02">
+            <span class="badge">Origine / composition</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-07-02"><span class="text">Brésil · Cerrado Mineiro</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-07-03">
+            <span class="badge">Description du café</span>
+            <span class="note">Paragraphe 1</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-07-03"><span class="text">José Carlos Grossi a commencé par aider son père sur la plantation familiale, dans le Paraná. En 1972, il a quitté la région pour planter ses propres caféiers dans le Cerrado Mineiro, où la culture du café était encore récente. Sa famille y cultive aujourd’hui les deux variétés qui entrent dans ce lot, le Catuaí rouge et le Mundo Novo.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-07-04">
+            <span class="badge">Description du café</span>
+            <span class="note">Paragraphe 2</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-07-04"><span class="text">Une partie du café sèche dans la cerise entière. Pour l’autre, on retire la peau et la pulpe, puis on laisse sécher le grain avec une partie de sa couche sucrée, le mucilage. Les deux moitiés sont réunies dans un café pensé pour l’espresso. On y retrouve une tasse ronde et la douceur du sucre brun.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-07-05">
+            <span class="badge">Intertitre</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-07-05"><span class="text">Notes en tasse</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-07-06">
+            <span class="badge">Profil aromatique</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-07-06"><span class="text">Noix · Chocolat noir · Raisin sec</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-07-07">
+            <span class="badge">Conditionnement</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-07-07"><span class="text">250 g en grains</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-07-08">
+            <span class="badge">Prix</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-07-08"><span class="text">9,95 €</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-08" aria-labelledby="title-08">
+      <header class="page-header">
+        <h2 id="title-08">Éthiopie Moka Yirgacheffe</h2>
+        <span class="folio">p. 8</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>1 visuel</h3>
+        <p>Le sachet Éthiopie Moka Yirgacheffe de la galerie produit. Privilégiez la vue où l’origine est lisible.</p>
+        <ul class="visual-links">
+          <li><a href="https://cafes-indien.com/produit/ethiopie-moka-yirgacheffe/" target="_blank" rel="noopener">Fiche produit · galerie photo</a></li>
+        </ul>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-08-01">
+            <span class="badge">Nom du café</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-08-01"><span class="text">Éthiopie Moka Yirgacheffe</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-08-02">
+            <span class="badge">Origine / composition</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-08-02"><span class="text">Éthiopie · Yirgacheffe, zone de Gedeo</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-08-03">
+            <span class="badge">Description du café</span>
+            <span class="note">Paragraphe 1</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-08-03"><span class="text">En 2008, après la mort de son père, Heleanna Georgalis est rentrée en Éthiopie en pensant y rester quelques mois. Elle a finalement repris Moplaco, l’entreprise familiale. Dans la zone de Gedeo, son équipe travaille avec des fermes de quelques hectares. C’est de cette région que vient notre Yirgacheffe, sélectionné par l’importateur Belco.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-08-04">
+            <span class="badge">Description du café</span>
+            <span class="note">Paragraphe 2</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-08-04"><span class="text">Ce café pousse sur les hauts plateaux, à près de 2 000 mètres d’altitude. Après le lavage, les grains sèchent sur des lits surélevés. Si vous voulez découvrir le côté floral de cet arabica, essayez-le au filtre. On y trouve à la fois des notes florales, de la pêche et une touche de caramel.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-08-05">
+            <span class="badge">Intertitre</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-08-05"><span class="text">Notes en tasse</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-08-06">
+            <span class="badge">Profil aromatique</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-08-06"><span class="text">Fleurs · Pêche · Fruit de la passion</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-08-07">
+            <span class="badge">Conditionnement</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-08-07"><span class="text">250 g en grains</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-08-08">
+            <span class="badge">Prix</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-08-08"><span class="text">10,00 €</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-09" aria-labelledby="title-09">
+      <header class="page-header">
+        <h2 id="title-09">Salvador Pineapple</h2>
+        <span class="folio">p. 9</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>1 visuel</h3>
+        <p>Le sachet dont l’étiquette indique « El Salvador Pineapple ». Dans la galerie, utilisez la photo du sachet tenu en boutique. L’autre visuel porte la mention « Villa Galicia ».</p>
+        <ul class="visual-links">
+          <li><a href="https://cafes-indien.com/produit/el-savador-itaco/" target="_blank" rel="noopener">Fiche produit · galerie photo</a></li>
+        </ul>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-09-01">
+            <span class="badge">Nom du café</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-09-01"><span class="text">Salvador Pineapple</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-09-02">
+            <span class="badge">Origine / composition</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-09-02"><span class="text">El Salvador · Villa Galicia</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-09-03">
+            <span class="badge">Description du café</span>
+            <span class="note">Paragraphe 1</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-09-03"><span class="text">C’est à la table de dégustation que ce café a trouvé son nom. Plusieurs fois, les dégustateurs de Belco ont relevé le même arôme dans la tasse, celui de l’ananas. Le nom Pineapple est resté. À Villa Galicia, au Salvador, Mauricio Salaverria a mis au point un séchage à l’ombre pour faire ressortir ce caractère tropical.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-09-04">
+            <span class="badge">Description du café</span>
+            <span class="note">Paragraphe 2</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-09-04"><span class="text">Les cerises restent entières tout au long du séchage. Elles sont étalées sur des lits surélevés pendant 25 jours. L’équipe les remue régulièrement pour que les fruits sèchent de façon uniforme. Quand vous goûtez le café, l’ananas donne un premier repère. Les agrumes et la fève de cacao sont aussi présents.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-09-05">
+            <span class="badge">Intertitre</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-09-05"><span class="text">Notes en tasse</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-09-06">
+            <span class="badge">Profil aromatique</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-09-06"><span class="text">Ananas · Agrumes · Fève de cacao</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-09-07">
+            <span class="badge">Conditionnement</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-09-07"><span class="text">250 g en grains</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-09-08">
+            <span class="badge">Prix</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-09-08"><span class="text">10,00 €</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-10" aria-labelledby="title-10">
+      <header class="page-header">
+        <h2 id="title-10">Pérou Manzanilla décaféiné</h2>
+        <span class="folio">p. 10</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>1 visuel</h3>
+        <p>Un sachet identifié « Pérou Manzanilla décaféiné ». La fiche affiche un visuel générique de grains. Utilisez une photo du sachet si elle est disponible. La photo de grains peut servir de solution de repli sans représenter un emballage particulier.</p>
+        <ul class="visual-links">
+          <li><a href="https://cafes-indien.com/produit/perou-manzanilla-decafeine/" target="_blank" rel="noopener">Fiche produit · visuel de grains</a></li>
+        </ul>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-10-01">
+            <span class="badge">Nom du café</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-10-01"><span class="text">Pérou Manzanilla décaféiné</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-10-02">
+            <span class="badge">Origine / composition</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-10-02"><span class="text">Pérou · Hautes terres péruviennes</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-10-03">
+            <span class="badge">Description du café</span>
+            <span class="note">Paragraphe 1</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-10-03"><span class="text">Pour un café après le dîner, le Manzanilla donne une tasse douce, avec le goût du chocolat au lait et une finale qui évoque le caramel. Il vient des hautes terres du Pérou, où de petits producteurs cultivent le café en coopérative. On décaféine les grains avant de les torréfier, quand ils sont encore verts.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-10-04">
+            <span class="badge">Description du café</span>
+            <span class="note">Paragraphe 2</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-10-04"><span class="text">Dans le procédé Swiss Water, la caféine passe du grain à un extrait à base d’eau. L’extrait circule ensuite à travers un filtre au charbon qui retient la caféine. Il peut ainsi resservir pour les grains suivants. Une fois le café préparé, goûtez-le aussi sans lait si vous voulez retrouver la petite note d’agrumes qui se mêle au chocolat.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-10-05">
+            <span class="badge">Intertitre</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-10-05"><span class="text">Notes en tasse</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-10-06">
+            <span class="badge">Profil aromatique</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-10-06"><span class="text">Noisette · Chocolat au lait · Caramel</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-10-07">
+            <span class="badge">Conditionnement</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-10-07"><span class="text">250 g en grains</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-10-08">
+            <span class="badge">Prix</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-10-08"><span class="text">10,00 €</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-11" aria-labelledby="title-11">
+      <header class="page-header">
+        <h2 id="title-11">Les capsules</h2>
+        <span class="folio">p. 11</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>1 visuel</h3>
+        <p>Une composition regroupant les trois références. Les fiches de la boutique donnent une image pour chacune.</p>
+        <ul class="visual-links">
+          <li><a href="https://cafes-indien.com/produit/melange-italien-2/" target="_blank" rel="noopener">Mélange Italien</a></li>
+          <li><a href="https://cafes-indien.com/produit/special-bar/" target="_blank" rel="noopener">Mélange Spécial Bar</a></li>
+          <li><a href="https://cafes-indien.com/produit/decafeine/" target="_blank" rel="noopener">Décaféiné</a></li>
+        </ul>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-11-01">
+            <span class="badge">Titre de page</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-11-01"><span class="text">Nos cafés en capsules</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-11-02">
+            <span class="badge">Texte d’introduction</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-11-02"><span class="text">Deux assemblages pour l’espresso et un décaféiné pour les moments où vous souhaitez limiter la caféine. Chaque boîte contient 10 capsules compatibles Nespresso.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-11-03">
+            <span class="badge">Nom de la capsule</span>
+            <span class="note">Référence 1</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-11-03"><span class="text">Mélange Italien</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-11-04">
+            <span class="badge">Prix de la boîte</span>
+            <span class="note">Mélange Italien</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-11-04"><span class="text">3,95 €</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-11-05">
+            <span class="badge">Nom de la capsule</span>
+            <span class="note">Référence 2</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-11-05"><span class="text">Mélange Spécial Bar</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-11-06">
+            <span class="badge">Prix de la boîte</span>
+            <span class="note">Mélange Spécial Bar</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-11-06"><span class="text">3,95 €</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-11-07">
+            <span class="badge">Nom de la capsule</span>
+            <span class="note">Référence 3</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-11-07"><span class="text">Décaféiné</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-11-08">
+            <span class="badge">Prix de la boîte</span>
+            <span class="note">Décaféiné</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-11-08"><span class="text">4,00 €</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-12" aria-labelledby="title-12">
+      <header class="page-header">
+        <h2 id="title-12">Quelle mouture pour votre cafetière ?</h2>
+        <span class="folio">p. 12</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>4 visuels</h3>
+        <p>Quatre petits dessins ou pictogrammes. Moulin, machine espresso, porte-filtre conique et cafetière italienne.</p>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-12-01">
+            <span class="badge">Titre de page</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-12-01"><span class="text">Quelle mouture pour votre cafetière ?</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-12-02">
+            <span class="badge">Chapô</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-12-02"><span class="text">Si vous commandez du café moulu, indiquez votre cafetière. Pour un même café, la finesse de la mouture se règle selon la façon dont vous le préparez.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-12-03">
+            <span class="badge">Intertitre</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-12-03"><span class="text">En grains</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-12-04">
+            <span class="badge">Texte courant</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-12-04"><span class="text">Si vous avez un moulin, prenez le café en grains. Vous pourrez moudre juste ce qu’il faut au moment de préparer une tasse et régler la finesse selon votre appareil.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-12-05">
+            <span class="badge">Intertitre</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-12-05"><span class="text">Espresso</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-12-06">
+            <span class="badge">Texte courant</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-12-06"><span class="text">Dans une machine à porte-filtre, l’eau passe rapidement à travers la mouture sous pression. Choisissez une mouture fine, prévue pour l’espresso.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-12-07">
+            <span class="badge">Intertitre</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-12-07"><span class="text">Filtre</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-12-08">
+            <span class="badge">Texte courant</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-12-08"><span class="text">Choisissez la mouture filtre pour une cafetière électrique ou un porte-filtre conique. Dans les deux cas, l’eau s’écoule par gravité à travers le café.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-12-09">
+            <span class="badge">Intertitre</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-12-09"><span class="text">Cafetière italienne</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-12-10">
+            <span class="badge">Texte courant</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-12-10"><span class="text">Pour la moka, choisissez la mouture cafetière italienne. Elle est généralement un peu moins fine que celle de l’espresso. Remplissez le panier de café moulu sans le tasser.</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-13" aria-labelledby="title-13">
+      <header class="page-header">
+        <h2 id="title-13">Deux façons de préparer le café</h2>
+        <span class="folio">p. 13</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>2 visuels</h3>
+        <p>Deux visuels issus des fiches officielles ou deux dessins des modèles. Faites apparaître la forme de la moka et le levier du Switch.</p>
+        <ul class="visual-links">
+          <li><a href="https://cafes-indien.com/produit/cafetiere-italienne-bialetti/" target="_blank" rel="noopener">Cafetière Bialetti</a></li>
+          <li><a href="https://cafes-indien.com/produit/dripper-immersion-switch-hario/" target="_blank" rel="noopener">Hario Switch</a></li>
+        </ul>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-13-01">
+            <span class="badge">Titre de page</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-13-01"><span class="text">Deux façons de préparer le café</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-13-02">
+            <span class="badge">Nom du produit</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-13-02"><span class="text">Cafetière italienne Bialetti · 4 tasses</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-13-03">
+            <span class="badge">Texte courant</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-13-03"><span class="text">L’eau chauffe dans le réservoir du bas, traverse le café moulu et remplit la partie supérieure. Quand le café commence à couler en haut, vous pouvez couper le feu. Le modèle quatre tasses de notre sélection fonctionne aussi sur l’induction.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-13-04">
+            <span class="badge">Nom du produit</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-13-04"><span class="text">Hario Switch</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-13-05">
+            <span class="badge">Texte courant</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-13-05"><span class="text">Avec le Switch, c’est vous qui décidez quand le café commence à couler. L’eau reste dans le porte-filtre le temps de l’infusion. Actionnez le levier pour que le café traverse le filtre papier et s’écoule dans la tasse ou la carafe.</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-14" aria-labelledby="title-14">
+      <header class="page-header">
+        <h2 id="title-14">La boutique du Vieux-Nice</h2>
+        <span class="folio">p. 14</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>1 visuel</h3>
+        <p>Une photo actuelle ou une illustration documentée de la devanture du 35, rue Pairolière. La façade doit pouvoir se distinguer de celle des archives en page 4.</p>
+        <ul class="visual-links">
+          <li><a href="https://provencelovers.fr/visiter-torrefacteur-cafes-indien-vieux-nice/" target="_blank" rel="noopener">Reportage sur la boutique</a></li>
+        </ul>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-14-01">
+            <span class="badge">Titre de page</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-14-01"><span class="text">La boutique du Vieux-Nice</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-14-02">
+            <span class="badge">Texte courant</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-14-02"><span class="text">Rue Pairolière, on peut s’arrêter pour boire un café ou passer chercher un sachet à emporter. Si vous hésitez entre deux cafés, dites-nous celui que vous buvez d’habitude et avec quoi vous le préparez. Pour un café filtre, on peut vous aider à régler le moulin et vous indiquer combien de café utiliser pour votre quantité d’eau.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-14-03">
+            <span class="badge">Légende</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-14-03"><span class="text">Notre boutique rue Pairolière, près de la place Saint-François.</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-15" aria-labelledby="title-15">
+      <header class="page-header">
+        <h2 id="title-15">Venir ou commander</h2>
+        <span class="folio">p. 15</span>
+      </header>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-15-01">
+            <span class="badge">Titre de page</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-15-01"><span class="text">Venir ou commander</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-15-02">
+            <span class="badge">Libellé</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-15-02"><span class="text">En boutique</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-15-03">
+            <span class="badge">Adresse</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-15-03"><span class="text">35, rue Pairolière
+06300 Nice</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-15-04">
+            <span class="badge">Horaires</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-15-04"><span class="text">Du mardi au samedi
+9 h–12 h 30 et 15 h–19 h</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-15-05">
+            <span class="badge">Libellé</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-15-05"><span class="text">En ligne</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-15-06">
+            <span class="badge">Texte pratique</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-15-06"><span class="text">Commandez sur cafes-indien.com. Retrait gratuit en boutique.</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-15-07">
+            <span class="badge">Mention pratique</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-15-07"><span class="text">Tarifs relevés le 2 décembre 2026. Retrouvez les disponibilités en ligne.</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+
+    <section id="page-16" aria-labelledby="title-16">
+      <header class="page-header">
+        <h2 id="title-16">Quatrième de couverture</h2>
+        <span class="folio">p. 16</span>
+      </header>
+      <aside class="page-visuals" aria-label="Indications pour les visuels">
+        <h3>Logo</h3>
+        <p>Logo de la maison. Possibilité de reprendre un détail de l’image de couverture si le logo reste lisible.</p>
+      </aside>
+      <ol class="copy-list">
+        <li class="block">
+          <div class="label" id="label-16-01">
+            <span class="badge">Nom de l’enseigne</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-16-01"><span class="text">Cafés Indien</span></button>
+        </li>
+        <li class="block">
+          <div class="label" id="label-16-02">
+            <span class="badge">Adresse web</span>
+            <span class="feedback" aria-hidden="true"></span>
+          </div>
+          <button class="copy-block" type="button" aria-describedby="label-16-02"><span class="text">cafes-indien.com</span></button>
+        </li>
+      </ol>
+      <a class="return-link" href="#chemin-de-fer">Retour au chemin de fer</a>
+    </section>
+  </main>
+  <p class="sr-only" id="copy-status" role="status"></p>
+  <script>
+    const copyStatus = document.querySelector('#copy-status');
+    const resets = new WeakMap();
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          // Local files and restricted previews can require the copy command.
+        }
+      }
+
+      const field = document.createElement('textarea');
+      const focus = document.activeElement;
+      field.value = text;
+      field.readOnly = true;
+      field.className = 'sr-only';
+      document.body.append(field);
+      field.select();
+      field.setSelectionRange(0, text.length);
+
+      try {
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        field.remove();
+        focus?.focus({ preventScroll: true });
+      }
+    }
+
+    document.querySelector('main').addEventListener('click', async event => {
+      const button = event.target.closest('.copy-block');
+      if (!button) return;
+
+      const block = button.closest('.block');
+      const text = block.querySelector('.text');
+      const label = block.querySelector('.badge').textContent;
+      const feedback = block.querySelector('.feedback');
+
+      clearTimeout(resets.get(button));
+      copyStatus.textContent = '';
+
+      if (await copyText(text.textContent)) {
+        feedback.textContent = 'Copié';
+        copyStatus.textContent = label + ' copié.';
+      } else {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        feedback.textContent = 'Ctrl+C ou Cmd+C';
+        copyStatus.textContent = 'Texte sélectionné. Appuyez sur Ctrl+C ou Cmd+C.';
+      }
+
+      resets.set(button, setTimeout(() => {
+        feedback.textContent = '';
+      }, 2400));
+    });
+  </script>
+</body>
+</html>
